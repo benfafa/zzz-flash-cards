@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zzz-flash-v3';
+const CACHE_NAME = 'zzz-flash-v4';
 const CORE_ASSETS = ['/', '/index.html', '/style.css', '/app.js', '/zzz-data.js', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (e) => {

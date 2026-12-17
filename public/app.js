@@ -854,7 +854,7 @@ function openCardDetail(c,prevHtml=null,prevWide=''){
      </div>
     </div>
     <div class="hero-stage-media" id="heroMedia">
-     <video src="${mediaUrl(d.trustVideo)}" controls ${reducedMotion.matches?'':'autoplay'} loop playsinline></video>
+     <video src="${mediaUrl(d.trustVideo)}" controls muted ${reducedMotion.matches?'':'autoplay'} loop playsinline></video>
     </div>`
    const vidItem={n:c.name+' · 满好感动态壁纸',p:d.trustVideo,t:'video'}
    $('#dlHeroBtn').onclick=()=>downloadMediaItem(vidItem)
@@ -890,7 +890,7 @@ function openCardDetail(c,prevHtml=null,prevWide=''){
   const cur=tabs[activeTab]
   if(cur.k==='trust'){
    const isOn=liveBgUrl===d.trustVideo
-   db.innerHTML=`<div class="video-box"><video src="${mediaUrl(d.trustVideo)}" controls ${reducedMotion.matches?'':'autoplay'} loop playsinline></video><div class="media-action-bar"><p style="margin:0">满好感 2K 动态壁纸 · 支持全屏循环欣赏</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sub" id="setBgTrustBtn" data-bg-url="${esc(d.trustVideo)}" style="background:var(--lime);color:#101114">${isOn?'✓ 已设为动态背景（点击取消）':'🌌 设为网站动态背景'}</button><button class="sub lb-dl" id="dlTrustVid">⬇ 源站下载 MP4</button></div></div></div>`
+   db.innerHTML=`<div class="video-box"><video src="${mediaUrl(d.trustVideo)}" controls muted ${reducedMotion.matches?'':'autoplay'} loop playsinline></video><div class="media-action-bar"><p style="margin:0">满好感 2K 动态壁纸 · 支持全屏循环欣赏</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sub" id="setBgTrustBtn" data-bg-url="${esc(d.trustVideo)}" style="background:var(--lime);color:#101114">${isOn?'✓ 已设为动态背景（点击取消）':'🌌 设为网站动态背景'}</button><button class="sub lb-dl" id="dlTrustVid">⬇ 源站下载 MP4</button></div></div></div>`
    $('#dlTrustVid').onclick=()=>downloadMediaItem({n:c.name+'_满好感壁纸',p:d.trustVideo,t:'video'})
    $('#setBgTrustBtn').onclick=()=>toggleLiveBg(d.trustVideo,c.name)
   }else if(cur.k==='cinema'){
