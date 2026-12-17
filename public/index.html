@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101013">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="绝区零闪卡">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="apple-touch-icon" href="/icon.svg">
+<title>闪卡地带 · 绝区零在线纪念版（非盈利个人爱好）</title>
+<link rel="stylesheet" href="style.css">
+<div id="liveBgWrap" class="live-bg" aria-hidden="true"></div>
+<header>
+<strong><svg viewBox="0 0 46 36" fill="currentColor"><path d="M12 1h31L25 14h12L5 36l12-16H4l20-13H9Z"/><path d="M0 10h12L1 17z"/></svg>闪卡地带</strong>
+<nav><button data-page="0">抽卡大厅</button><button data-page="1">我的卡册</button><button data-page="3">官方图鉴</button><button data-page="2">DIY 制卡</button></nav>
+<aside><button id="bgToggle" aria-label="清除动态壁纸背景" title="当前已开启2K动态壁纸背景，点击关闭" style="display:none">🌌</button><button id="phone" aria-label="手机扫码"></button><button id="sound" aria-label="音效"></button><button id="help" aria-label="版权与玩法说明">?</button></aside>
+</header>
+<div class="legal-banner" role="note">
+ <span>⚠ <b>非盈利声明：</b>本站仅为个人爱好制作的《绝区零》闪卡欣赏小工具，<b>完全免费、无广告、拒绝任何商业及二创盈利</b>。所有图片、动图、视频及文本均直接引用自米哈游官方 Wiki，版权均归 <b>上海米哈游网络科技股份有限公司（miHoYo / HoYoverse）</b> 所有 · <a href="https://baike.mihoyo.com/zzz/wiki/" target="_blank" rel="noopener noreferrer">访问绝区零官方 Wiki ↗</a></span>
+</div>
+<main></main>
+<footer class="site-footer">
+ <div class="footer-box">
+  <div class="footer-title">版权归属与非盈利免责声明</div>
+  <p>1. 本站展示的所有《绝区零》（Zenless Zone Zero）角色立绘、意象影画、动作展示、角色故事、壁纸、音擎、敌人、邦布等全部媒体与文本资料，均直接引用自米哈游官方 Wiki（绳网情报站）公开 CDN，本站不存储、不篡改、不二次分发任何官方原始文件。</p>
+  <p>2. 上述全部游戏素材之著作权、商标权及其他一切知识产权均归 <b>上海米哈游网络科技股份有限公司（miHoYo / HoYoverse）</b> 所有。官方资料来源：<a href="https://baike.mihoyo.com/zzz/wiki/" target="_blank" rel="noopener noreferrer">https://baike.mihoyo.com/zzz/wiki/</a>。</p>
+  <p>3. 本项目纯属个人兴趣爱好与同好交流分享，<b>永久免费、不设收费、不植入广告、坚决拒绝一切形式的商业化及二创盈利行为</b>。如版权方认为本站任何内容不妥或需要移除，请通知站长，本站将在第一时间无条件配合下架。</p>
+ </div>
+</footer>
+<dialog closedby="any" aria-label="闪卡与图鉴详情"></dialog>
+<div id="toast" role="status"></div>
+<script src="zzz-data.js"></script>
+<script src="app.js"></script>
+</html>

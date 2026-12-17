@@ -1,0 +1,19 @@
+{
+  "name": "zzz-flash-cards",
+  "version": "1.0.0",
+  "description": "闪卡地带 ·《绝区零》全典藏 3D 物理全息闪卡与官方 Wiki 2K 动态图鉴（在线 CDN 版，非盈利个人爱好）",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node build.mjs",
+    "compress": "gzip -9 -k -f public/index.html public/app.js public/style.css public/zzz-data.js public/sw.js public/manifest.json public/icon.svg"
+  },
+  "keywords": [
+    "zenless-zone-zero",
+    "zzz",
+    "flash-card",
+    "holographic",
+    "wiki"
+  ],
+  "license": "MIT"
+}
