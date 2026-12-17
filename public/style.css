@@ -17,7 +17,8 @@ nav{position:absolute;left:50%;transform:translateX(-50%);gap:32px;height:inheri
 nav button{height:100%;color:#aaaab3;position:relative;display:flex;align-items:center;gap:9px;white-space:nowrap}
 nav .active{color:var(--lime)}
 nav .active:after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--lime);transform:skew(-35deg)}
-aside button,.close,.round{width:40px;height:40px;border:1px solid #ffffff30;border-radius:50%;display:grid;place-items:center;background:#232327;font-size:19px}
+aside button,.close,.round{width:40px;height:40px;border:1px solid #ffffff30;border-radius:50%;display:grid;place-items:center;background:#232327;font-size:19px;color:inherit;text-decoration:none;transition:border-color .16s,color .16s}
+aside a.round:hover{border-color:var(--lime);color:var(--lime)}
 svg{width:22px;display:block}
 .home{display:grid;grid-template-columns:40% 60%;align-items:center;width:min(86%,1380px);margin:auto;min-height:calc(100svh - 84px);padding:5vh 0}
 .info{z-index:2}
@@ -287,7 +288,7 @@ header{padding:0 3%}nav{gap:20px}strong{font-size:21px}aside{gap:6px}.home{width
 header{height:62px;padding:0 5%;position:relative}
 nav{top:100%;height:48px;width:100%;justify-content:space-evenly;gap:0;background:#17171b;font-size:14px}
 nav button{gap:5px}nav svg{width:18px}
-aside button{width:34px;height:34px}
+aside button,aside .round{width:34px;height:34px}
 .home{display:flex;flex-direction:column;min-height:0;width:100%;padding:70px 0 36px;overflow:hidden}
 .info{display:contents}
 .kicker{font-size:11px;gap:7px}.kicker:before{height:11px;width:30px}

@@ -45,7 +45,7 @@ $('#phone').innerHTML=icon(3)
 $('#phone').onclick=()=>dialog('<h2>手机畅玩</h2><img src="/phone" width="210" alt="手机访问二维码"><p>手机和电脑连上同一个 Wi-Fi 后扫码打开。<br>所有绝区零角色、壁纸、动图和故事都能直接离线浏览。</p>')
 $('#sound').innerHTML=icon(muted?5:4)
 $('#sound').onclick=()=>{muted=!muted;localStorage.mute=+muted;$('#sound').innerHTML=icon(muted?5:4);notify(muted?'已静音':'音效已开启');chime()}
-$('#help').onclick=()=>dialog('<h2>版权归属与非盈利说明</h2><p style="text-align:left"><b>【重要声明】</b>本站仅为个人爱好开发的《绝区零》闪卡与图鉴欣赏小工具，<b>完全免费、无广告、坚决拒绝任何二创及商业盈利行为</b>。</p><p style="text-align:left">页面展示的所有角色立绘、意象影画、动图、动态壁纸及文本均直接引用自米哈游官方 Wiki CDN，全部著作权归 <b>上海米哈游网络科技股份有限公司（miHoYo / HoYoverse）</b> 所有。<br>官方来源：<a href="https://baike.mihoyo.com/zzz/wiki/" target="_blank" rel="noopener noreferrer" style="color:var(--lime)">绝区零官方 Wiki ↗</a></p><p style="text-align:left"><b>怎么玩：</b>全站合并为一个大卡池，免费无限单抽/十连；点击任意闪卡可自动播放随机动作 GIF，并切换欣赏满好感动态壁纸、意象影画、角色故事与媒体资料，点击 ♥ 即可一键收藏。</p>')
+$('#help').onclick=()=>dialog('<h2>版权归属、开源与非盈利说明</h2><p style="text-align:left"><b>【重要声明】</b>本站仅为个人爱好开发的《绝区零》闪卡与图鉴欣赏小工具，<b>完全免费、无广告、坚决拒绝任何二创及商业盈利行为</b>。</p><p style="text-align:left">页面展示的所有角色立绘、意象影画、动图、动态壁纸及文本均直接引用自米哈游官方 Wiki CDN，全部著作权归 <b>上海米哈游网络科技股份有限公司（miHoYo / HoYoverse）</b> 所有。<br>官方来源：<a href="https://baike.mihoyo.com/zzz/wiki/" target="_blank" rel="noopener noreferrer" style="color:var(--lime)">绝区零官方 Wiki ↗</a><br>开源仓库（MIT）：<a href="https://github.com/benfafa/zzz-flash-cards" target="_blank" rel="noopener noreferrer" style="color:var(--lime)">github.com/benfafa/zzz-flash-cards ↗</a></p><p style="text-align:left"><b>怎么玩：</b>全站合并为一个大卡池，免费无限单抽/十连；点击任意闪卡可自动播放随机动作 GIF，并切换欣赏满好感动态壁纸、意象影画、角色故事与媒体资料，点击 ♥ 即可一键收藏。</p>')
 const navIcons={0:0,1:1,3:10,2:2}
 document.querySelectorAll('nav button').forEach(b=>{
  const p=+b.dataset.page
