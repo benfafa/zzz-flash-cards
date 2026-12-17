@@ -26,13 +26,20 @@ function chime(){
 }
 function notify(msg){clearTimeout(timer);$('#toast').textContent=msg;timer=setTimeout(()=>$('#toast').textContent='',2600)}
 function dialog(html,wide=false,label='闪卡与图鉴详情'){
+ for(const [el] of cardStates){
+  el.classList.remove('is-active')
+  for(const p of CARD_PROPS)el.style.removeProperty('--'+p)
+  el.style.transform=''
+ }
+ cardStates.clear()
+ gyroScan=0
  modal.className=wide?'wide':''
  modal.setAttribute('aria-label',label)
  modal.innerHTML='<button class="close" aria-label="关闭" onclick="modal.close()">×</button>'+html
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
 }
-modal.onclose=()=>{modal.innerHTML=''}
+modal.onclose=()=>{modal.innerHTML='';gyroScan=0}
 if(!('closedBy' in HTMLDialogElement.prototype)){
  modal.addEventListener('click',e=>{
   if(e.target!==modal)return
@@ -454,7 +461,7 @@ function tickCards(now){
  const sub=(dt/1000)/steps
  for(const [el,st] of cardStates){
   if(!el.isConnected){cardStates.delete(el);continue}
-  const gyroLive=now-st.gyroAt<260
+  const gyroLive=now-st.gyroAt<600
   st.px+=(st.tpx-st.px)*k
   st.py+=(st.tpy-st.py)*k
   st.rx+=(st.trx-st.rx)*k
@@ -563,27 +570,35 @@ function reset(e){
 document.addEventListener('pointerout',reset)
 document.addEventListener('pointercancel',reset)
 
-/* === 手机陀螺仪：倾斜手机让单抽 / 详情 / 首页大卡跟随反光 === */
+/* === 手机陀螺仪：倾斜手机让首页 / 单抽大卡跟随反光（带万向锁保护，详情页不自动抖动） === */
 const coarse=window.matchMedia('(pointer: coarse)')
-const GYRO_SEL='.single .card,.detail-card-col .card,.stage .card'
-let gyroOn=false,gyroBase=null,gyroAsked=false,gyroCards=[],gyroScan=0
+let gyroOn=false,gyroBase=null,gyroAsked=false,gyroCards=[],gyroScan=0,gyroSmX=.5,gyroSmY=.5
 function onTilt(e){
  if(reducedMotion.matches||document.hidden||e.beta==null||e.gamma==null)return
  const now=performance.now()
- if(now-gyroScan>500){gyroCards=[...document.querySelectorAll(GYRO_SEL)];gyroScan=now}
+ if(now-gyroScan>400){
+  // 弹窗打开时只驱动单抽大卡，绝不穿透驱动底层 .stage 或详情页卡片（避免高刷屏合成层闪烁）
+  gyroCards=modal.open?[...modal.querySelectorAll('.single .card')]:[...document.querySelectorAll('.stage .card')]
+  gyroScan=now
+ }
  if(!gyroCards.length)return
  const portrait=(screen.orientation?.angle??window.orientation??0)%180===0
  let b=portrait?e.beta:e.gamma, g=portrait?e.gamma:-e.beta
  if(gyroBase==null)gyroBase=b
- gyroBase+=(b-gyroBase)*.015 // 基准缓慢跟随握持角度
- const nx=Math.max(0,Math.min(1,.5+g/50))
- const ny=Math.max(0,Math.min(1,.5+(b-gyroBase)/40))
- const strength=Math.min(1,Math.hypot(nx-.5,ny-.5)*3.2)
+ gyroBase+=(b-gyroBase)*.02
+ // 万向锁保护：竖直握持接近 80°~90° 时平滑衰减 gamma，防止 -90°/+90° 跳变抽搐
+ const gWeight=Math.max(0,Math.min(1,(85-Math.abs(b))/25))
+ const rawX=Math.max(0,Math.min(1,.5+(g*gWeight)/52))
+ const rawY=Math.max(0,Math.min(1,.5+(b-gyroBase)/42))
+ gyroSmX+=(rawX-gyroSmX)*.18
+ gyroSmY+=(rawY-gyroSmY)*.18
+ const strength=Math.min(1,Math.hypot(gyroSmX-.5,gyroSmY-.5)*2.8)
+ if(strength<.04)return
  for(const el of gyroCards){
   const st=ensureCardState(el)
   if(st.active||st.press)continue
   st.gyroAt=now
-  aimCard(st,nx,ny,.35+strength*.55,1,.7)
+  aimCard(st,gyroSmX,gyroSmY,.25+strength*.55,1,.55)
   el.classList.add('is-active')
  }
  startCardLoop()

@@ -371,7 +371,7 @@ dialog .actions{flex-wrap:wrap;width:auto;max-width:680px}
 
 .detail-hero{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:stretch;margin-bottom:20px;text-align:left}
 .detail-card-col{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;padding:12px;border-radius:18px;background:radial-gradient(circle at 50% 45%,#dbff3614,transparent 70%),#13141c;border:1px solid #ffffff14}
-.detail-card-col .card{width:100%;max-width:256px;filter:drop-shadow(0 16px 24px #000a)}
+.detail-card-col .card{width:100%;max-width:256px}
 .detail-card-col small{color:#9aa0b0;font-size:12px}
 
 .hero-stage{background:linear-gradient(180deg,#12131b,#0b0c11);border:1px solid #ffffff1f;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px;min-height:310px;box-shadow:inset 0 1px 0 #ffffff10}
@@ -699,4 +699,7 @@ dialog.wide .grid{gap:14px 12px;margin:12px 0}
 .grid .face img.face-bg{filter:blur(9px) brightness(.42) saturate(1.2);transform:scale(1.12)}
 @media(pointer:coarse){
  .grid .face img.face-bg{display:none}
+ dialog::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none;background:#050508eb}
+ dialog .card.rank-S.rank-S{animation:none}
+ .detail-card-col .card{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 }
